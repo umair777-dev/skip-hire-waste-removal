@@ -21,18 +21,24 @@
             background-color: #0d1b15;
             color: #ffffff;
             overflow-x: hidden;
+            width: 100%;
         }
 
         .heading-font { font-family: 'Lexend Exa', sans-serif; }
 
-        /* Custom Shapes & Backgrounds */
         .industrial-mesh {
             background-image: radial-gradient(#1b4332 0.5px, transparent 0.5px);
             background-size: 20px 20px;
         }
 
+        /* Responsive Slant - adjusted for mobile to prevent overflow */
         .slant-bg {
-            clip-path: polygon(0 0, 100% 5%, 100% 95%, 0% 100%);
+            clip-path: polygon(0 0, 100% 2%, 100% 98%, 0% 100%);
+        }
+        @media (min-width: 768px) {
+            .slant-bg {
+                clip-path: polygon(0 0, 100% 5%, 100% 95%, 0% 100%);
+            }
         }
 
         .btn-racing {
@@ -44,11 +50,14 @@
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn-racing:hover {
-            transform: skewX(-10deg) scale(1.05);
-            box-shadow: -10px 10px 0px rgba(250, 204, 21, 0.3);
+            transform: skewX(-5deg) scale(1.02);
+            box-shadow: -5px 5px 0px rgba(250, 204, 21, 0.3);
         }
 
         .service-card {
@@ -61,7 +70,7 @@
         .service-card:hover {
             border-color: var(--safety-yellow);
             background: rgba(255, 255, 255, 0.07);
-            transform: translateY(-10px);
+            transform: translateY(-5px);
         }
 
         .accent-text {
@@ -74,14 +83,15 @@
             overflow: hidden;
             background: var(--safety-yellow);
             color: #000;
-            padding: 10px 0;
+            padding: 12px 0;
             font-weight: 900;
             text-transform: uppercase;
+            font-size: 0.75rem;
         }
 
         .marquee-content {
             display: inline-block;
-            animation: marquee 30s linear infinite;
+            animation: marquee 40s linear infinite;
         }
 
         @keyframes marquee {
@@ -93,69 +103,122 @@
             border: 2px dashed rgba(250, 204, 21, 0.5);
             border-radius: 50%;
             padding: 20px;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile Menu styles */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Prevent text stroking from becoming unreadable on very small screens */
+        @media (max-width: 480px) {
+            .hero-title {
+                -webkit-text-stroke: 1px white !important;
+            }
         }
     </style>
 </head>
 <body class="industrial-mesh">
 
     <!-- NAVIGATION -->
-    <nav class="fixed w-full top-0 z-50 px-6 py-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center bg-black/60 backdrop-blur-xl border border-white/10 rounded-full px-8 py-3">
+    <nav class="fixed w-full top-0 z-[100] px-4 md:px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center bg-black/80 backdrop-blur-xl border border-white/10 rounded-full px-4 md:px-8 py-3">
             <div class="flex items-center gap-2">
                 <div class="w-8 h-8 bg-safety-yellow rounded-sm rotate-45 flex items-center justify-center">
                     <i class="fas fa-bolt text-black -rotate-45 text-xs"></i>
                 </div>
-                <span class="heading-font font-black text-xl tracking-tighter">ENVIROWORX</span>
+                <span class="heading-font font-black text-lg md:text-xl tracking-tighter">ENVIROWORX</span>
             </div>
+            
+            <!-- Desktop Links -->
             <div class="hidden lg:flex gap-8 font-bold text-sm tracking-widest uppercase">
                 <a href="#services" class="hover:text-safety-yellow transition">Services</a>
                 <a href="#why" class="hover:text-safety-yellow transition">Why Us</a>
                 <a href="#coverage" class="hover:text-safety-yellow transition">Coverage</a>
                 <a href="#faq" class="hover:text-safety-yellow transition">FAQ</a>
             </div>
-            <a href="tel:01314401777" class="accent-text text-sm md:text-base">0131 440 1777</a>
+
+            <div class="flex items-center gap-4">
+                <a href="tel:01314401777" class="accent-text text-sm md:text-base font-black whitespace-nowrap">0131 440 1777</a>
+                <!-- Hamburger -->
+                <button id="menu-toggle" class="lg:hidden text-white text-xl p-1">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
     </nav>
 
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black z-[110] flex flex-col p-8 lg:hidden">
+        <div class="flex justify-between items-center mb-12">
+            <span class="heading-font font-black text-xl tracking-tighter">ENVIROWORX</span>
+            <button id="menu-close" class="text-white text-3xl">&times;</button>
+        </div>
+        <div class="flex flex-col gap-8 text-2xl font-black uppercase tracking-tighter">
+            <a href="#services" class="mobile-link">Services</a>
+            <a href="#why" class="mobile-link">Why Us</a>
+            <a href="#coverage" class="mobile-link">Coverage</a>
+            <a href="#faq" class="mobile-link">FAQ</a>
+        </div>
+        <div class="mt-auto pt-12 border-t border-white/10">
+            <p class="text-gray-500 uppercase text-xs font-black tracking-widest mb-4">Emergency Support</p>
+            <a href="tel:01314401777" class="text-3xl font-black text-safety-yellow">0131 440 1777</a>
+        </div>
+    </div>
+
     <!-- HERO SECTION -->
-    <section class="relative pt-40 pb-20 px-6 overflow-hidden">
+    <section class="relative pt-32 md:pt-40 pb-16 md:pb-20 px-4 md:px-6 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-7 z-10 text-center lg:text-left">
                 <div class="inline-block py-1 px-4 mb-6 bg-white/5 border border-white/20 rounded-full">
-                    <span class="accent-text text-xs uppercase tracking-[0.3em]">Precision Waste Logistics</span>
+                    <span class="accent-text text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em]">Precision Waste Logistics</span>
                 </div>
-                <h1 class="heading-font text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9] mb-8">
-                    FAST, <span class="text-transparent" style="-webkit-text-stroke: 1.5px white;">AFFORDABLE</span> SKIP HIRE.
+                <h1 class="heading-font text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black leading-[1] md:leading-[0.9] mb-6 md:mb-8">
+                    FAST, <span class="text-transparent hero-title" style="-webkit-text-stroke: 1.5px white;">AFFORDABLE</span> SKIP HIRE.
                 </h1>
-                <p class="text-xl md:text-2xl text-gray-300 font-medium max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+                <p class="text-lg md:text-xl lg:text-2xl text-gray-300 font-medium max-w-2xl mx-auto lg:mx-0 mb-8 md:mb-10 leading-relaxed">
                     Edinburgh's trusted, <span class="text-white">eco-friendly</span> skip hire company — serving homes, businesses and construction sites since 2020.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-6 mb-12">
-                    <button class="btn-racing px-10 py-5 text-lg rounded-sm">GET A FREE QUOTE →</button>
-                    <div class="flex flex-col justify-center text-left">
-                        <span class="text-xs uppercase font-black text-gray-400 tracking-widest mb-1">Expert Support</span>
-                        <a href="tel:01314401777" class="text-2xl font-black hover:text-safety-yellow transition">0131 440 1777</a>
+                    <button class="btn-racing px-8 md:px-10 py-4 md:py-5 text-base md:text-lg rounded-sm w-full sm:w-auto">GET A FREE QUOTE →</button>
+                    <div class="flex flex-col justify-center text-center sm:text-left">
+                        <span class="text-[10px] uppercase font-black text-gray-400 tracking-widest mb-1">Expert Support</span>
+                        <a href="tel:01314401777" class="text-xl md:text-2xl font-black hover:text-safety-yellow transition">0131 440 1777</a>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 opacity-70 text-[10px] font-black uppercase tracking-[0.2em]">
-                    <div class="flex items-center gap-2"><i class="fas fa-truck text-safety-yellow"></i> Same-day Delivery</div>
-                    <div class="flex items-center gap-2"><i class="fas fa-shield-alt text-safety-yellow"></i> Licensed Carrier</div>
-                    <div class="flex items-center gap-2"><i class="fas fa-leaf text-safety-yellow"></i> Eco-Sorting</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 opacity-70 text-[10px] font-black uppercase tracking-[0.2em]">
+                    <div class="flex items-center justify-center lg:justify-start gap-2"><i class="fas fa-truck text-safety-yellow"></i> Same-day Delivery</div>
+                    <div class="flex items-center justify-center lg:justify-start gap-2"><i class="fas fa-shield-alt text-safety-yellow"></i> Licensed Carrier</div>
+                    <div class="flex items-center justify-center lg:justify-start gap-2"><i class="fas fa-leaf text-safety-yellow"></i> Eco-Sorting</div>
                 </div>
             </div>
-            <div class="lg:col-span-5 relative">
-                <div class="absolute -top-20 -right-20 w-80 h-80 bg-green-500/10 blur-[120px] rounded-full"></div>
-                <div class="relative bg-white text-black p-8 rounded-2xl rotate-2 shadow-2xl border-b-8 border-r-8 border-safety-yellow">
-                    <h3 class="heading-font text-2xl font-black mb-4 uppercase">Book in 2 Mins</h3>
-                    <p class="text-sm font-bold text-gray-500 mb-6">Waste removal should be fast, fair and better for the planet.</p>
+            
+            <div class="lg:col-span-5 relative mt-8 lg:mt-0">
+                <div class="absolute -top-10 -right-10 md:-top-20 md:-right-20 w-60 h-60 md:w-80 md:h-80 bg-green-500/10 blur-[100px] md:blur-[120px] rounded-full"></div>
+                <div class="relative bg-white text-black p-6 md:p-8 rounded-2xl rotate-0 md:rotate-2 shadow-2xl border-b-4 md:border-b-8 border-r-4 md:border-r-8 border-safety-yellow mx-auto max-w-md lg:max-w-none">
+                    <h3 class="heading-font text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Book in 2 Mins</h3>
+                    <p class="text-xs md:text-sm font-bold text-gray-500 mb-6">Waste removal should be fast, fair and better for the planet.</p>
                     <div class="space-y-4">
-                        <input type="text" placeholder="POSTCODE" class="w-full bg-gray-100 p-4 font-black rounded-lg border-2 border-transparent focus:border-black outline-none transition">
-                        <select class="w-full bg-gray-100 p-4 font-black rounded-lg border-2 border-transparent focus:border-black outline-none appearance-none">
-                            <option>MINI SKIP (2-4 YARDS)</option>
-                            <option>MIDI SKIP (6-8 YARDS)</option>
-                            <option>BUILDERS SKIP (10+ YARDS)</option>
-                        </select>
-                        <button class="w-full bg-black text-white p-5 font-black uppercase tracking-widest rounded-lg hover:bg-gray-800 transition">Get Price Now</button>
+                        <input type="text" placeholder="POSTCODE" class="w-full bg-gray-100 p-3 md:p-4 font-black rounded-lg border-2 border-transparent focus:border-black outline-none transition text-sm md:text-base">
+                        <div class="relative">
+                            <select class="w-full bg-gray-100 p-3 md:p-4 font-black rounded-lg border-2 border-transparent focus:border-black outline-none appearance-none cursor-pointer text-sm md:text-base">
+                                <option>MINI SKIP (2-4 YARDS)</option>
+                                <option>MIDI SKIP (6-8 YARDS)</option>
+                                <option>BUILDERS SKIP (10+ YARDS)</option>
+                            </select>
+                            <i class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                        </div>
+                        <button class="w-full bg-black text-white p-4 md:p-5 font-black uppercase tracking-widest rounded-lg hover:bg-gray-800 transition text-sm md:text-base">Get Price Now</button>
                     </div>
                 </div>
             </div>
@@ -163,44 +226,44 @@
     </section>
 
     <!-- TICKER -->
-    <div class="marquee border-y-4 border-black relative z-20">
+    <div class="marquee border-y-2 md:border-y-4 border-black relative z-20">
         <div class="marquee-content">
             SAME-DAY DELIVERY AVAILABLE • SEPA LICENSED WASTE CARRIER • NO HIDDEN FEES • 57+ POSTCODES COVERED • ECO-FRIENDLY SORTING • FAMILY RUN BUSINESS • SAME-DAY DELIVERY AVAILABLE • SEPA LICENSED WASTE CARRIER • NO HIDDEN FEES • 57+ POSTCODES COVERED • ECO-FRIENDLY SORTING • FAMILY RUN BUSINESS •
         </div>
     </div>
 
     <!-- SECTION 2: EEAT PROOF -->
-    <section class="py-32 px-6 bg-white text-black slant-bg relative -mt-4">
+    <section class="py-20 md:py-32 px-4 md:px-6 bg-white text-black slant-bg relative -mt-4">
         <div class="max-w-7xl mx-auto pt-10">
-            <div class="flex flex-col lg:flex-row gap-16">
-                <div class="lg:w-1/3">
-                    <h2 class="heading-font text-4xl font-black mb-6 uppercase leading-tight">The Enviroworx<br>Standard.</h2>
-                    <p class="font-bold text-gray-600 mb-8">Building trust across Edinburgh through precision logistics and total transparency.</p>
-                    <div class="stat-circle inline-block text-center border-black/20">
-                        <span class="block text-4xl font-black">2020</span>
+            <div class="flex flex-col lg:flex-row gap-12 md:gap-16">
+                <div class="lg:w-1/3 text-center lg:text-left">
+                    <h2 class="heading-font text-3xl md:text-4xl font-black mb-6 uppercase leading-tight">The Enviroworx<br>Standard.</h2>
+                    <p class="font-bold text-gray-600 mb-8 max-w-sm mx-auto lg:mx-0">Building trust across Edinburgh through precision logistics and total transparency.</p>
+                    <div class="stat-circle mx-auto lg:mx-0 border-black/20">
+                        <span class="block text-3xl md:text-4xl font-black">2020</span>
                         <span class="text-[10px] font-black tracking-widest uppercase">Est. Midlothian</span>
                     </div>
                 </div>
-                <div class="lg:w-2/3 grid md:grid-cols-2 gap-12">
-                    <div>
-                        <span class="bg-black text-safety-yellow px-2 py-1 text-xs mb-4 inline-block uppercase font-black">Licensed</span>
-                        <h4 class="text-xl font-black mb-2 uppercase">SEPA Registered</h4>
-                        <p class="text-gray-500 font-medium">Fully registered with SEPA. We handle, sort and recycle waste responsibly — by law and by choice.</p>
+                <div class="lg:w-2/3 grid sm:grid-cols-2 gap-8 md:gap-12">
+                    <div class="text-center sm:text-left">
+                        <span class="bg-black text-safety-yellow px-2 py-1 text-[10px] mb-4 inline-block uppercase font-black">Licensed</span>
+                        <h4 class="text-lg md:text-xl font-black mb-2 uppercase">SEPA Registered</h4>
+                        <p class="text-gray-500 font-medium text-sm md:text-base">Fully registered with SEPA. We handle, sort and recycle waste responsibly — by law and by choice.</p>
                     </div>
-                    <div>
-                        <span class="bg-black text-safety-yellow px-2 py-1 text-xs mb-4 inline-block uppercase font-black">Precision</span>
-                        <h4 class="text-xl font-black mb-2 uppercase">BTCC Pedigree</h4>
-                        <p class="text-gray-500 font-medium">Our director Aiden Moffat races in the BTCC. The same precision he applies on track drives our operations.</p>
+                    <div class="text-center sm:text-left">
+                        <span class="bg-black text-safety-yellow px-2 py-1 text-[10px] mb-4 inline-block uppercase font-black">Precision</span>
+                        <h4 class="text-lg md:text-xl font-black mb-2 uppercase">BTCC Pedigree</h4>
+                        <p class="text-gray-500 font-medium text-sm md:text-base">Our director Aiden Moffat races in the BTCC. The same precision he applies on track drives our operations.</p>
                     </div>
-                    <div>
-                        <span class="bg-black text-safety-yellow px-2 py-1 text-xs mb-4 inline-block uppercase font-black">Local</span>
-                        <h4 class="text-xl font-black mb-2 uppercase">Edinburgh Experts</h4>
-                        <p class="text-gray-500 font-medium">From Leith to Liberton — we know Edinburgh's streets and permit requirements inside out.</p>
+                    <div class="text-center sm:text-left">
+                        <span class="bg-black text-safety-yellow px-2 py-1 text-[10px] mb-4 inline-block uppercase font-black">Local</span>
+                        <h4 class="text-lg md:text-xl font-black mb-2 uppercase">Edinburgh Experts</h4>
+                        <p class="text-gray-500 font-medium text-sm md:text-base">From Leith to Liberton — we know Edinburgh's streets and permit requirements inside out.</p>
                     </div>
-                    <div>
-                        <span class="bg-black text-safety-yellow px-2 py-1 text-xs mb-4 inline-block uppercase font-black">Values</span>
-                        <h4 class="text-xl font-black mb-2 uppercase">A1 Automotive Ltd</h4>
-                        <p class="text-gray-500 font-medium">Part of a Midlothian business with decades of experience. No hidden fees. Transparent quoting.</p>
+                    <div class="text-center sm:text-left">
+                        <span class="bg-black text-safety-yellow px-2 py-1 text-[10px] mb-4 inline-block uppercase font-black">Values</span>
+                        <h4 class="text-lg md:text-xl font-black mb-2 uppercase">A1 Automotive Ltd</h4>
+                        <p class="text-gray-500 font-medium text-sm md:text-base">Part of a Midlothian business with decades of experience. No hidden fees. Transparent quoting.</p>
                     </div>
                 </div>
             </div>
@@ -208,68 +271,74 @@
     </section>
 
     <!-- SECTION 3: WHY CHOOSE -->
-    <section id="why" class="py-24 px-6 bg-[#0d1b15]">
+    <section id="why" class="py-16 md:py-24 px-4 md:px-6 bg-[#0d1b15]">
         <div class="max-w-7xl mx-auto">
-            <div class="mb-20">
-                <h2 class="heading-font text-4xl md:text-6xl font-black mb-8 leading-tight">WHY EDINBURGH<br>CHOOSES US.</h2>
-                <p class="text-gray-400 text-xl max-w-3xl font-medium">Speed and reliability of a large operator with the personal service of a family business.</p>
+            <div class="mb-12 md:mb-20 text-center md:text-left">
+                <h2 class="heading-font text-3xl md:text-6xl font-black mb-6 md:mb-8 leading-tight">WHY EDINBURGH<br class="hidden md:block">CHOOSES US.</h2>
+                <p class="text-gray-400 text-lg md:text-xl max-w-3xl font-medium">Speed and reliability of a large operator with the personal service of a family business.</p>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="service-card p-10 rounded-2xl">
-                    <div class="w-12 h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-arrows-alt text-black"></i></div>
-                    <h4 class="text-2xl font-black mb-4 uppercase">Right Skip Size</h4>
-                    <p class="text-gray-300">From mini skips to industrial RORO containers. We'll always be honest if a smaller skip will do the job.</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+                <!-- Card 1 -->
+                <div class="service-card p-6 md:p-10 rounded-2xl">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-arrows-alt text-black"></i></div>
+                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Right Skip Size</h4>
+                    <p class="text-gray-300 text-sm md:text-base">From mini skips to industrial RORO containers. We'll always be honest if a smaller skip will do the job.</p>
                 </div>
-                <div class="service-card p-10 rounded-2xl">
-                    <div class="w-12 h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-clock text-black"></i></div>
-                    <h4 class="text-2xl font-black mb-4 uppercase">Rapid Delivery</h4>
-                    <p class="text-gray-300">Book before midday and we'll do everything we can to get your skip on-site the same afternoon.</p>
+                <!-- Card 2 -->
+                <div class="service-card p-6 md:p-10 rounded-2xl">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-clock text-black"></i></div>
+                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Rapid Delivery</h4>
+                    <p class="text-gray-300 text-sm md:text-base">Book before midday and we'll do everything we can to get your skip on-site the same afternoon.</p>
                 </div>
-                <div class="service-card p-10 rounded-2xl">
-                    <div class="w-12 h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-recycle text-black"></i></div>
-                    <h4 class="text-2xl font-black mb-4 uppercase">Recycling-First</h4>
-                    <p class="text-gray-300">Every load is sorted at our Loanhead yard for maximum recovery of timber, metal and concrete.</p>
+                <!-- Card 3 -->
+                <div class="service-card p-6 md:p-10 rounded-2xl">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-recycle text-black"></i></div>
+                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Recycling-First</h4>
+                    <p class="text-gray-300 text-sm md:text-base">Every load is sorted at our Loanhead yard for maximum recovery of timber, metal and concrete.</p>
                 </div>
-                <div class="service-card p-10 rounded-2xl">
-                    <div class="w-12 h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-file-signature text-black"></i></div>
-                    <h4 class="text-2xl font-black mb-4 uppercase">Permit Support</h4>
-                    <p class="text-gray-300">Placing a skip on a public road? We handle the council permit paperwork and local authority process for you.</p>
+                <!-- Card 4 -->
+                <div class="service-card p-6 md:p-10 rounded-2xl">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-file-signature text-black"></i></div>
+                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Permit Support</h4>
+                    <p class="text-gray-300 text-sm md:text-base">Placing a skip on a public road? We handle the council permit paperwork and process for you.</p>
                 </div>
-                <div class="service-card p-10 rounded-2xl">
-                    <div class="w-12 h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-tag text-black"></i></div>
-                    <h4 class="text-2xl font-black mb-4 uppercase">No Hidden Costs</h4>
-                    <p class="text-gray-300">No vague estimates or unexpected add-ons. Price includes VAT, delivery, and professional collection.</p>
+                <!-- Card 5 -->
+                <div class="service-card p-6 md:p-10 rounded-2xl">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-tag text-black"></i></div>
+                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">No Hidden Costs</h4>
+                    <p class="text-gray-300 text-sm md:text-base">No vague estimates or unexpected add-ons. Price includes VAT, delivery, and professional collection.</p>
                 </div>
-                <div class="service-card p-10 rounded-2xl">
-                    <div class="w-12 h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-users text-black"></i></div>
-                    <h4 class="text-2xl font-black mb-4 uppercase">Family Owned</h4>
-                    <p class="text-gray-300">Built on family pride. We answer the phone, turn up on time, and take personal responsibility for every hire.</p>
+                <!-- Card 6 -->
+                <div class="service-card p-6 md:p-10 rounded-2xl">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-users text-black"></i></div>
+                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Family Owned</h4>
+                    <p class="text-gray-300 text-sm md:text-base">Built on family pride. We answer the phone, turn up on time, and take personal responsibility.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- SECTION 4: SERVICES -->
-    <section id="services" class="py-24 px-6 bg-white text-black">
+    <section id="services" class="py-16 md:py-24 px-4 md:px-6 bg-white text-black">
         <div class="max-w-7xl mx-auto">
-            <h2 class="heading-font text-4xl font-black mb-16 text-center uppercase">Waste Solutions</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200 border border-gray-200">
-                <div class="bg-white p-12 hover:bg-gray-50 transition">
-                    <h3 class="text-2xl font-black mb-4 uppercase">Domestic Hire</h3>
-                    <p class="text-gray-500 mb-6">Planning a renovation or garden clear-out? Skip hire made effortless across Edinburgh.</p>
+            <h2 class="heading-font text-3xl md:text-4xl font-black mb-12 md:mb-16 text-center uppercase">Waste Solutions</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200 border border-gray-200">
+                <div class="bg-white p-8 md:p-12 hover:bg-gray-50 transition">
+                    <h3 class="text-xl md:text-2xl font-black mb-4 uppercase">Domestic Hire</h3>
+                    <p class="text-gray-500 mb-6 text-sm md:text-base">Planning a renovation or garden clear-out? Skip hire made effortless across Edinburgh.</p>
                     <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Best For:</span>
                     <p class="text-sm font-bold">Home renovations, garden waste, DIY.</p>
                 </div>
-                <div class="bg-white p-12 hover:bg-gray-50 transition">
-                    <h3 class="text-2xl font-black mb-4 uppercase">Commercial</h3>
-                    <p class="text-gray-500 mb-6">Regular and one-off removal for retail units, offices, and hospitality venues.</p>
+                <div class="bg-white p-8 md:p-12 hover:bg-gray-50 transition">
+                    <h3 class="text-xl md:text-2xl font-black mb-4 uppercase">Commercial</h3>
+                    <p class="text-gray-500 mb-6 text-sm md:text-base">Regular and one-off removal for retail units, offices, and hospitality venues.</p>
                     <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Best For:</span>
                     <p class="text-sm font-bold">Office clearances, retail waste disposal.</p>
                 </div>
-                <div class="bg-white p-12 hover:bg-gray-50 transition">
-                    <h3 class="text-2xl font-black mb-4 uppercase">Site Clearance</h3>
-                    <p class="text-gray-500 mb-6">Demolition debris and excavation spoil management for active construction sites.</p>
+                <div class="bg-white p-8 md:p-12 hover:bg-gray-50 transition">
+                    <h3 class="text-xl md:text-2xl font-black mb-4 uppercase">Site Clearance</h3>
+                    <p class="text-gray-500 mb-6 text-sm md:text-base">Demolition debris and excavation spoil management for active construction sites.</p>
                     <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Best For:</span>
                     <p class="text-sm font-bold">Construction sites, ground works.</p>
                 </div>
@@ -277,12 +346,12 @@
         </div>
     </section>
 
-    <!-- POSTCODES COVERED (FIXED VISIBILITY) -->
-    <section id="coverage" class="py-24 px-6 bg-[#1b4332] text-white border-y-8 border-black">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20">
+    <!-- POSTCODES COVERED -->
+    <section id="coverage" class="py-16 md:py-24 px-4 md:px-6 bg-[#1b4332] text-white border-y-4 md:border-y-8 border-black">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 md:gap-20">
             <div>
-                <h2 class="heading-font text-5xl font-black mb-8 uppercase leading-none text-safety-yellow">Postcodes<br>Covered.</h2>
-                <div class="grid grid-cols-2 gap-x-8 gap-y-4 font-black uppercase text-base">
+                <h2 class="heading-font text-4xl md:text-5xl font-black mb-8 uppercase leading-none text-safety-yellow text-center lg:text-left">Postcodes<br>Covered.</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 font-black uppercase text-sm md:text-base">
                     <div class="border-b border-white/20 py-2 flex justify-between"><span>Abbeyhill</span> <span class="text-safety-yellow">EH7</span></div>
                     <div class="border-b border-white/20 py-2 flex justify-between"><span>Balerno</span> <span class="text-safety-yellow">EH14</span></div>
                     <div class="border-b border-white/20 py-2 flex justify-between"><span>Haymarket</span> <span class="text-safety-yellow">EH12</span></div>
@@ -292,61 +361,61 @@
                     <div class="border-b border-white/20 py-2 flex justify-between"><span>Stockbridge</span> <span class="text-safety-yellow">EH4</span></div>
                     <div class="border-b border-white/20 py-2 flex justify-between"><span>Tollcross</span> <span class="text-safety-yellow">EH3</span></div>
                 </div>
-                <p class="mt-10 font-bold italic text-gray-300">Not sure? Call us. If you're within 30 miles of Loanhead, we can likely help.</p>
+                <p class="mt-10 font-bold italic text-gray-300 text-sm md:text-base text-center lg:text-left">Not sure? Call us. If you're within 30 miles of Loanhead, we can likely help.</p>
             </div>
-            <div class="bg-black text-white p-12 rounded-3xl border-2 border-safety-yellow/30">
-                <h2 class="heading-font text-3xl font-black mb-6 uppercase">Get A Quote.</h2>
-                <p class="text-gray-400 mb-8 font-bold">Ready to book? We'll provide a clear, honest price within minutes.</p>
-                <div class="space-y-6">
-                    <p class="text-5xl font-black text-safety-yellow">0131 440 1777</p>
-                    <p class="text-xs font-black uppercase text-gray-500 tracking-widest">7:30am – 6:00pm Weekdays</p>
-                    <button class="w-full btn-racing p-6 rounded-lg text-black text-xl">BOOK A SKIP ONLINE →</button>
+            <div class="bg-black text-white p-8 md:p-12 rounded-3xl border-2 border-safety-yellow/30 mx-auto max-w-lg w-full">
+                <h2 class="heading-font text-2xl md:text-3xl font-black mb-4 md:mb-6 uppercase text-center lg:text-left">Get A Quote.</h2>
+                <p class="text-gray-400 mb-8 font-bold text-sm md:text-base text-center lg:text-left">Ready to book? We'll provide a clear, honest price within minutes.</p>
+                <div class="space-y-6 text-center lg:text-left">
+                    <p class="text-3xl md:text-5xl font-black text-safety-yellow">0131 440 1777</p>
+                    <p class="text-[10px] md:text-xs font-black uppercase text-gray-500 tracking-widest">7:30am – 6:00pm Weekdays</p>
+                    <button class="w-full btn-racing p-4 md:p-6 rounded-lg text-black text-lg md:text-xl">BOOK ONLINE →</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FAQ (FIXED VISIBILITY) -->
-    <section id="faq" class="py-24 px-6 bg-white text-black">
+    <!-- FAQ -->
+    <section id="faq" class="py-16 md:py-24 px-4 md:px-6 bg-white text-black">
         <div class="max-w-4xl mx-auto">
-            <h2 class="heading-font text-4xl font-black mb-16 text-center uppercase tracking-tighter">Common Questions</h2>
+            <h2 class="heading-font text-3xl md:text-4xl font-black mb-10 md:mb-16 text-center uppercase tracking-tighter">Common Questions</h2>
             <div class="divide-y divide-black/10">
-                <div class="py-8 group">
-                    <h3 class="text-xl font-black mb-4 uppercase group-hover:text-primary transition">How much does skip hire cost?</h3>
-                    <p class="text-gray-600 font-medium leading-relaxed">Mini skips start from £X, midi from £X, and builders' skips from £X. Contact us for a precise quote including all fees.</p>
+                <div class="py-6 md:py-8 group">
+                    <h3 class="text-lg md:text-xl font-black mb-3 md:mb-4 uppercase group-hover:text-primary transition">How much does skip hire cost?</h3>
+                    <p class="text-gray-600 font-medium leading-relaxed text-sm md:text-base">Mini skips start from £X, midi from £X, and builders' skips from £X. Contact us for a precise quote including all fees.</p>
                 </div>
-                <div class="py-8 group">
-                    <h3 class="text-xl font-black mb-4 uppercase group-hover:text-primary transition">Do I need a council permit?</h3>
-                    <p class="text-gray-600 font-medium leading-relaxed">If on private land, no. If on a public road, yes. We handle the council permit applications for you to save you the stress.</p>
+                <div class="py-6 md:py-8 group">
+                    <h3 class="text-lg md:text-xl font-black mb-3 md:mb-4 uppercase group-hover:text-primary transition">Do I need a council permit?</h3>
+                    <p class="text-gray-600 font-medium leading-relaxed text-sm md:text-base">If on private land, no. If on a public road, yes. We handle the council permit applications for you to save you the stress.</p>
                 </div>
-                <div class="py-8 group">
-                    <h3 class="text-xl font-black mb-4 uppercase group-hover:text-primary transition">What can I put in a skip?</h3>
-                    <p class="text-gray-600 font-medium leading-relaxed">Most household and site waste. We cannot accept asbestos, tyres, or hazardous chemicals. Ask if you are unsure.</p>
+                <div class="py-6 md:py-8 group">
+                    <h3 class="text-lg md:text-xl font-black mb-3 md:mb-4 uppercase group-hover:text-primary transition">What can I put in a skip?</h3>
+                    <p class="text-gray-600 font-medium leading-relaxed text-sm md:text-base">Most household and site waste. We cannot accept asbestos, tyres, or hazardous chemicals. Ask if you are unsure.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TRADE (FIXED VISIBILITY) -->
-    <section class="py-24 px-6 bg-[#0d1b15]">
-        <div class="max-w-7xl mx-auto bg-white/5 border border-white/20 p-12 rounded-[2rem] relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-safety-yellow/5 blur-3xl rounded-full"></div>
-            <div class="relative z-10 grid lg:grid-cols-2 gap-16">
-                <div>
-                    <h2 class="heading-font text-4xl font-black mb-8 uppercase text-white">Trade Accounts.</h2>
-                    <ul class="space-y-4 font-bold text-gray-300 text-lg">
+    <!-- TRADE -->
+    <section class="py-16 md:py-24 px-4 md:px-6 bg-[#0d1b15]">
+        <div class="max-w-7xl mx-auto bg-white/5 border border-white/20 p-8 md:p-12 rounded-[1.5rem] md:rounded-[2rem] relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-safety-yellow/5 blur-3xl rounded-full"></div>
+            <div class="relative z-10 grid lg:grid-cols-2 gap-12 md:gap-16">
+                <div class="text-center lg:text-left">
+                    <h2 class="heading-font text-3xl md:text-4xl font-black mb-6 md:mb-8 uppercase text-white">Trade Accounts.</h2>
+                    <ul class="space-y-4 font-bold text-gray-300 text-base md:text-lg inline-block text-left">
                         <li class="flex gap-4 items-center"><i class="fas fa-check-circle text-safety-yellow"></i> Priority scheduling</li>
                         <li class="flex gap-4 items-center"><i class="fas fa-check-circle text-safety-yellow"></i> 30-day invoicing</li>
                         <li class="flex gap-4 items-center"><i class="fas fa-check-circle text-safety-yellow"></i> Volume discounts</li>
                         <li class="flex gap-4 items-center"><i class="fas fa-check-circle text-safety-yellow"></i> Waste reporting</li>
                     </ul>
                 </div>
-                <div class="flex flex-col justify-center">
-                    <p class="text-xl font-black mb-4 text-white uppercase">Open an account today:</p>
-                    <p class="text-gray-400 mb-8 font-medium">Contact our account managers for tailored commercial pricing.</p>
+                <div class="flex flex-col justify-center text-center lg:text-left">
+                    <p class="text-lg md:text-xl font-black mb-4 text-white uppercase">Open an account today:</p>
+                    <p class="text-gray-400 mb-8 font-medium text-sm md:text-base">Contact our account managers for tailored commercial pricing.</p>
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="tel:01314401777" class="btn-racing px-8 py-4 rounded-lg text-center">0131 440 1777</a>
-                        <a href="mailto:hello@enviroworx.co.uk" class="border border-white/30 px-8 py-4 rounded-lg font-black text-center hover:bg-white/10 transition">EMAIL US</a>
+                        <a href="tel:01314401777" class="btn-racing px-8 py-4 rounded-lg text-center w-full">0131 440 1777</a>
+                        <a href="mailto:hello@enviroworx.co.uk" class="border border-white/30 px-8 py-4 rounded-lg font-black text-center hover:bg-white/10 transition text-white w-full">EMAIL US</a>
                     </div>
                 </div>
             </div>
@@ -354,29 +423,29 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-black py-20 px-6 border-t-4 border-safety-yellow">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
-            <div class="col-span-2">
-                <div class="flex items-center gap-2 mb-8">
+    <footer class="bg-black py-16 md:py-20 px-4 md:px-6 border-t-4 border-safety-yellow">
+        <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div class="sm:col-span-2 text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-2 mb-8">
                     <div class="w-8 h-8 bg-safety-yellow rounded-sm rotate-45 flex items-center justify-center">
                         <i class="fas fa-bolt text-black -rotate-45 text-xs"></i>
                     </div>
                     <span class="heading-font font-black text-2xl tracking-tighter">ENVIROWORX</span>
                 </div>
-                <p class="text-gray-400 font-bold max-w-sm mb-8">Part of A1 Automotive Ltd — professional logistics and waste management since 2020.</p>
-                <div class="flex gap-6 text-2xl">
+                <p class="text-gray-400 font-bold max-w-sm mb-8 mx-auto sm:mx-0 text-sm md:text-base">Part of A1 Automotive Ltd — professional logistics and waste management since 2020.</p>
+                <div class="flex justify-center sm:justify-start gap-6 text-2xl">
                     <i class="fab fa-facebook-f hover:text-safety-yellow cursor-pointer transition"></i>
                     <i class="fab fa-instagram hover:text-safety-yellow cursor-pointer transition"></i>
                     <i class="fab fa-linkedin-in hover:text-safety-yellow cursor-pointer transition"></i>
                 </div>
             </div>
-            <div>
-                <h4 class="font-black text-xs uppercase tracking-widest text-gray-500 mb-8">Location</h4>
-                <p class="font-bold text-sm text-gray-300">Yard 1, Ramsay Colliery,<br>Engine Road, Loanhead,<br>EH20 9RF</p>
-                <p class="mt-4 font-black text-safety-yellow">0131 440 1777</p>
+            <div class="text-center sm:text-left">
+                <h4 class="font-black text-xs uppercase tracking-widest text-gray-500 mb-6 md:mb-8">Location</h4>
+                <p class="font-bold text-sm text-gray-300 leading-loose">Yard 1, Ramsay Colliery,<br>Engine Road, Loanhead,<br>EH20 9RF</p>
+                <p class="mt-4 font-black text-safety-yellow text-lg">0131 440 1777</p>
             </div>
-            <div>
-                <h4 class="font-black text-xs uppercase tracking-widest text-gray-500 mb-8">Links</h4>
+            <div class="text-center sm:text-left">
+                <h4 class="font-black text-xs uppercase tracking-widest text-gray-500 mb-6 md:mb-8">Links</h4>
                 <ul class="space-y-3 font-bold text-sm text-gray-400">
                     <li><a href="#" class="hover:text-white transition">Home</a></li>
                     <li><a href="#services" class="hover:text-white transition">Services</a></li>
@@ -385,10 +454,31 @@
                 </ul>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 text-center">
-            <p class="text-[10px] font-black text-gray-600 uppercase tracking-widest">© 2025 Enviroworx Ltd. | SEPA Licensed Waste Carrier | Privacy Policy</p>
+        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 text-center">
+            <p class="text-[9px] md:text-[10px] font-black text-gray-600 uppercase tracking-widest leading-loose">© 2025 Enviroworx Ltd. | SEPA Licensed Waste Carrier | Privacy Policy</p>
         </div>
     </footer>
 
+    <script>
+        // Mobile Menu Logic
+        const toggle = document.getElementById('menu-toggle');
+        const close = document.getElementById('menu-close');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        const openMenu = () => {
+            menu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeMenu = () => {
+            menu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        };
+
+        toggle.addEventListener('click', openMenu);
+        close.addEventListener('click', closeMenu);
+        links.forEach(link => link.addEventListener('click', closeMenu));
+    </script>
 </body>
 </html>
