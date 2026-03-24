@@ -1,484 +1,1202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enviroworx | Professional Skip Hire Edinburgh</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenHaul Skips Manchester | Skip Hire & Waste Management</title>
+<meta name="description" content="GreenHaul Skips — affordable skip hire in Manchester with same-day delivery, 92% recycling rate, and transparent pricing. Get a free quote online or call 0161 234 5678.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f7f0;
+    color: #1a1f15;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
 
-        :root {
-            --primary: #1b4332;
-            --accent: #d8f3dc;
-            --safety-yellow: #facc15;
-            --industrial-gray: #1f2937;
-        }
+  /* ── CSS VARIABLES ── */
+  :root {
+    --g50:  #f0fce8;
+    --g100: #d4f7b0;
+    --g200: #aae76a;
+    --g400: #76c922;
+    --g600: #4e9a10;
+    --g800: #2d5c07;
+    --g900: #173404;
+    --neutral-50:  #f8f8f6;
+    --neutral-100: #efefec;
+    --neutral-200: #ddddd8;
+    --neutral-400: #9a9a94;
+    --neutral-700: #3d3d38;
+    --neutral-900: #1a1f15;
+    --white: #ffffff;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 2px 12px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.05);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  }
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0d1b15;
-            color: #ffffff;
-            overflow-x: hidden;
-            width: 100%;
-        }
+  /* ── TYPOGRAPHY ── */
+  h1, h2, h3, h4, h5 {
+    font-family: 'Syne', sans-serif;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  h1 { font-size: clamp(2.4rem, 4.5vw, 3.6rem); }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+  h3 { font-size: 1.1rem; }
 
-        .heading-font { font-family: 'Lexend Exa', sans-serif; }
+  /* ── LAYOUT ── */
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 88px 0; }
 
-        .industrial-mesh {
-            background-image: radial-gradient(#1b4332 0.5px, transparent 0.5px);
-            background-size: 20px 20px;
-        }
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--g600); color: var(--g100);
+    box-shadow: 0 4px 18px rgba(78,154,16,0.35);
+  }
+  .btn-primary:hover { background: var(--g800); box-shadow: 0 6px 24px rgba(78,154,16,0.45); }
+  .btn-secondary {
+    background: var(--white); color: var(--neutral-900);
+    border: 1.5px solid var(--neutral-200);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-secondary:hover { border-color: var(--neutral-400); }
+  .btn-white {
+    background: var(--white); color: var(--g900);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  }
+  .btn-white:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+  .btn-outline-white {
+    background: transparent; color: var(--g100);
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+  .btn-outline-white:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); }
 
-        /* Responsive Slant - adjusted for mobile to prevent overflow */
-        .slant-bg {
-            clip-path: polygon(0 0, 100% 2%, 100% 98%, 0% 100%);
-        }
-        @media (min-width: 768px) {
-            .slant-bg {
-                clip-path: polygon(0 0, 100% 5%, 100% 95%, 0% 100%);
-            }
-        }
+  /* ── BADGES ── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 500;
+  }
+  .badge-green { background: var(--g50); color: var(--g800); border: 1px solid var(--g100); }
+  .badge-dot { width: 6px; height: 6px; background: var(--g600); border-radius: 50%; }
 
-        .btn-racing {
-            background: var(--safety-yellow);
-            color: #000;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
+  /* ── EYEBROW ── */
+  .eyebrow {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--g600); margin-bottom: 10px;
+  }
 
-        .btn-racing:hover {
-            transform: skewX(-5deg) scale(1.02);
-            box-shadow: -5px 5px 0px rgba(250, 204, 21, 0.3);
-        }
+  /* ════════════════════════════════
+     NAV
+  ════════════════════════════════ */
+  .nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    height: 64px;
+    display: flex; align-items: center;
+  }
+  .nav .container {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem;
+  }
+  .nav-logomark {
+    width: 32px; height: 32px; background: var(--g600);
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logomark svg { width: 16px; height: 16px; fill: var(--g100); }
+  .nav-links {
+    display: flex; gap: 32px;
+    font-size: 0.9rem; color: var(--neutral-400);
+  }
+  .nav-links a { transition: color 0.15s; }
+  .nav-links a:hover { color: var(--neutral-900); }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .nav-phone { font-size: 0.88rem; font-weight: 500; color: var(--neutral-700); }
+  .nav-cta {
+    background: var(--g600); color: var(--g50);
+    padding: 9px 20px; border-radius: 50px;
+    font-size: 0.88rem; font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--g800); transform: translateY(-1px); }
 
-        .service-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            transition: all 0.4s ease;
-        }
+  /* ════════════════════════════════
+     HERO
+  ════════════════════════════════ */
+  .hero {
+    padding: 140px 0 80px;
+    background: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -120px; right: -120px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, var(--g50) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px; background: var(--neutral-200);
+  }
+  .hero .container {
+    display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-badge { margin-bottom: 20px; }
+  .hero h1 { margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; color: var(--g600); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--neutral-400);
+    max-width: 480px; margin-bottom: 34px;
+    font-weight: 300; line-height: 1.7;
+  }
+  .hero-sub strong { color: var(--neutral-700); font-weight: 500; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+  .hero-stats { display: flex; gap: 28px; }
+  .hstat-num {
+    font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+    color: var(--g600); display: block;
+  }
+  .hstat-lbl { font-size: 0.78rem; color: var(--neutral-400); }
 
-        .service-card:hover {
-            border-color: var(--safety-yellow);
-            background: rgba(255, 255, 255, 0.07);
-            transform: translateY(-5px);
-        }
+  /* Hero skip card */
+  .skip-card {
+    background: var(--neutral-50); border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-xl); padding: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .skip-card-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--neutral-400); margin-bottom: 14px;
+  }
+  .skip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .skip-opt {
+    background: var(--white); border: 1.5px solid var(--neutral-200);
+    border-radius: var(--radius-md); padding: 14px 16px;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .skip-opt:hover { border-color: var(--g400); }
+  .skip-opt.active { border-color: var(--g600); background: var(--g50); }
+  .skip-opt .sz {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--neutral-900);
+  }
+  .skip-opt.active .sz { color: var(--g800); }
+  .skip-opt .use { font-size: 0.75rem; color: var(--neutral-400); margin-top: 2px; }
+  .skip-opt.active .use { color: var(--g600); }
+  .price-display {
+    background: var(--white); border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-md); padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .price-label { font-size: 0.78rem; color: var(--neutral-400); }
+  .price-amount {
+    font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800;
+    color: var(--g600);
+  }
 
-        .accent-text {
-            color: var(--safety-yellow);
-            font-weight: 800;
-        }
+  /* Floating stats */
+  .hero-float {
+    position: absolute; background: var(--white);
+    border: 1px solid var(--neutral-200); border-radius: var(--radius-md);
+    padding: 12px 16px; box-shadow: var(--shadow-md);
+  }
+  .hero-float.fl-1 { bottom: -18px; right: 20px; }
+  .hero-float.fl-2 { top: -18px; left: 20px; }
+  .fl-num {
+    font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800;
+    color: var(--g600); display: block;
+  }
+  .fl-lbl { font-size: 0.7rem; color: var(--neutral-400); }
 
-        .marquee {
-            white-space: nowrap;
-            overflow: hidden;
-            background: var(--safety-yellow);
-            color: #000;
-            padding: 12px 0;
-            font-weight: 900;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-        }
+  /* ════════════════════════════════
+     TRUST BAR
+  ════════════════════════════════ */
+  .trust-bar {
+    background: var(--g900); padding: 18px 0;
+  }
+  .trust-bar .container {
+    display: flex; align-items: center; justify-content: center; gap: 40px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; font-weight: 500; color: var(--g100);
+  }
+  .trust-icon {
+    width: 28px; height: 28px; background: rgba(255,255,255,0.1);
+    border-radius: 7px; display: flex; align-items: center; justify-content: center;
+  }
+  .trust-icon svg { width: 14px; height: 14px; fill: var(--g200); }
 
-        .marquee-content {
-            display: inline-block;
-            animation: marquee 40s linear infinite;
-        }
+  /* ════════════════════════════════
+     SERVICES
+  ════════════════════════════════ */
+  .services { background: var(--white); }
+  .section-header { margin-bottom: 48px; }
+  .section-header h2 { margin-bottom: 10px; }
+  .section-header p { font-size: 1rem; color: var(--neutral-400); max-width: 520px; }
+  .svc-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .svc-card {
+    background: var(--neutral-50); border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-lg); padding: 28px 24px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .svc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--g200);
+  }
+  .svc-icon {
+    width: 44px; height: 44px; background: var(--g50);
+    border: 1px solid var(--g100); border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .svc-icon svg { width: 20px; height: 20px; }
+  .svc-card h3 { margin-bottom: 8px; font-size: 1rem; }
+  .svc-card p { font-size: 0.875rem; color: var(--neutral-400); line-height: 1.65; margin-bottom: 16px; }
+  .svc-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.82rem; font-weight: 500; color: var(--g600);
+    transition: gap 0.15s;
+  }
+  .svc-link:hover { gap: 8px; }
 
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
+  /* ════════════════════════════════
+     HOW IT WORKS
+  ════════════════════════════════ */
+  .how { background: var(--g900); }
+  .how .eyebrow { color: var(--g200); }
+  .how h2 { color: var(--white); margin-bottom: 10px; }
+  .how .section-header p { color: rgba(255,255,255,0.45); }
+  .steps-row {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 0;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+    border-radius: var(--radius-xl); overflow: hidden;
+  }
+  .step {
+    padding: 36px 28px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--g600); color: var(--g50);
+    font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+    box-shadow: 0 0 0 8px rgba(78,154,16,0.2);
+  }
+  .step h3 { color: var(--white); margin-bottom: 8px; font-size: 1rem; }
+  .step p { font-size: 0.875rem; color: rgba(255,255,255,0.45); line-height: 1.65; }
 
-        .stat-circle {
-            border: 2px dashed rgba(250, 204, 21, 0.5);
-            border-radius: 50%;
-            padding: 20px;
-            width: 140px;
-            height: 140px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
+  /* ════════════════════════════════
+     PRICING TABLE
+  ════════════════════════════════ */
+  .pricing { background: var(--neutral-50); }
+  .ptable-wrap {
+    background: var(--white); border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-lg); overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: var(--g50); color: var(--g800);
+    font-family: 'Syne', sans-serif; font-size: 0.78rem;
+    font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--g100);
+  }
+  thead th:last-child { text-align: right; }
+  tbody td {
+    padding: 14px 20px; font-size: 0.9rem;
+    border-bottom: 1px solid var(--neutral-100); color: var(--neutral-700);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--g50); }
+  tbody td:last-child { text-align: right; font-family: 'Syne', sans-serif; font-weight: 700; color: var(--g600); }
+  .pop-tag {
+    display: inline-block; background: var(--g600); color: var(--g50);
+    font-size: 0.68rem; font-weight: 600; padding: 2px 8px;
+    border-radius: 20px; margin-left: 8px; vertical-align: middle;
+  }
+  .ptable-note { font-size: 0.78rem; color: var(--neutral-400); margin-top: 12px; }
 
-        /* Mobile Menu styles */
-        #mobile-menu {
-            transition: transform 0.3s ease-in-out;
-            transform: translateX(100%);
-        }
-        #mobile-menu.active {
-            transform: translateX(0);
-        }
+  /* ════════════════════════════════
+     WHY US
+  ════════════════════════════════ */
+  .why { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .why-card {
+    background: var(--neutral-50); border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-lg); padding: 26px 22px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .why-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+  .why-num {
+    display: inline-block; background: var(--g50); color: var(--g800);
+    font-size: 0.72rem; font-weight: 700; padding: 3px 10px;
+    border-radius: 20px; margin-bottom: 12px;
+    border: 1px solid var(--g100);
+  }
+  .why-card h3 { font-size: 0.95rem; margin-bottom: 6px; }
+  .why-card p { font-size: 0.85rem; color: var(--neutral-400); line-height: 1.6; }
 
-        /* Prevent text stroking from becoming unreadable on very small screens */
-        @media (max-width: 480px) {
-            .hero-title {
-                -webkit-text-stroke: 1px white !important;
-            }
-        }
-    </style>
+  /* ════════════════════════════════
+     TESTIMONIALS
+  ════════════════════════════════ */
+  .testi { background: var(--neutral-50); }
+  .rating-summary {
+    display: grid; grid-template-columns: auto 1fr; gap: 36px;
+    align-items: center; background: var(--white);
+    border: 1px solid var(--neutral-200); border-radius: var(--radius-lg);
+    padding: 28px 32px; margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .big-score {
+    font-family: 'Syne', sans-serif; font-size: 56px; font-weight: 800;
+    color: var(--g600); line-height: 1;
+  }
+  .stars-display { color: #f0a500; font-size: 1.2rem; letter-spacing: 2px; margin: 6px 0 4px; }
+  .score-lbl { font-size: 0.78rem; color: var(--neutral-400); }
+  .bar-rows { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+  .bar-lbl { width: 30px; text-align: right; color: var(--neutral-400); flex-shrink: 0; }
+  .bar-track {
+    flex: 1; height: 7px; background: var(--neutral-100);
+    border-radius: 4px; overflow: hidden;
+  }
+  .bar-fill { height: 100%; background: var(--g400); border-radius: 4px; }
+  .bar-count { width: 30px; color: var(--neutral-400); font-size: 0.75rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+  .tcard {
+    background: var(--white); border: 1px solid var(--neutral-200);
+    border-radius: var(--radius-lg); padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .tcard-stars { color: #f0a500; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 12px; }
+  .tcard blockquote {
+    font-size: 0.88rem; color: var(--neutral-700);
+    line-height: 1.7; font-style: italic; font-weight: 300;
+    margin-bottom: 18px;
+  }
+  .t-author { display: flex; align-items: center; gap: 10px; }
+  .t-av {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--g50); border: 1px solid var(--g100);
+    font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700;
+    color: var(--g800); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .t-name { font-size: 0.85rem; font-weight: 500; }
+  .t-loc { font-size: 0.75rem; color: var(--neutral-400); }
+
+  /* ════════════════════════════════
+     SERVICE AREAS
+  ════════════════════════════════ */
+  .areas { background: var(--white); }
+  .areas-grid {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 10px;
+  }
+  .area-chip {
+    background: var(--neutral-50); border: 1px solid var(--neutral-200);
+    border-radius: 50px; padding: 10px 16px;
+    text-align: center; font-size: 0.875rem; font-weight: 500;
+    cursor: default; transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .area-chip:hover {
+    background: var(--g50); border-color: var(--g200); color: var(--g800);
+  }
+
+  /* ════════════════════════════════
+     CTA BANNER
+  ════════════════════════════════ */
+  .cta-banner {
+    background: var(--g800); padding: 80px 0; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(118,201,34,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-banner .container { position: relative; }
+  .cta-banner h2 { color: var(--white); margin-bottom: 12px; }
+  .cta-banner p { color: rgba(255,255,255,0.5); font-size: 1rem; margin-bottom: 36px; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* ════════════════════════════════
+     FOOTER
+  ════════════════════════════════ */
+  footer {
+    background: var(--neutral-900); color: rgba(255,255,255,0.55);
+    padding: 64px 0 28px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo { color: var(--white); margin-bottom: 14px; }
+  .footer-brand p {
+    font-size: 0.85rem; line-height: 1.7; max-width: 260px; margin-bottom: 18px;
+  }
+  .footer-contact { display: flex; flex-direction: column; gap: 7px; }
+  .footer-contact span { font-size: 0.85rem; }
+  .footer-contact span strong { color: rgba(255,255,255,0.8); font-weight: 500; }
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700;
+    color: rgba(255,255,255,0.85); margin-bottom: 16px;
+  }
+  .footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+  .footer-col li, .footer-col a {
+    font-size: 0.85rem; color: rgba(255,255,255,0.45);
+    transition: color 0.15s;
+  }
+  .footer-col a:hover { color: var(--g200); }
+  /* Newsletter */
+  .newsletter {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-md); padding: 18px;
+  }
+  .newsletter p {
+    font-size: 0.82rem; color: rgba(255,255,255,0.6);
+    margin-bottom: 12px; line-height: 1.5;
+  }
+  .nl-row { display: flex; gap: 8px; }
+  .nl-input {
+    flex: 1; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-sm);
+    padding: 9px 12px; font-size: 0.85rem; color: var(--white);
+    outline: none; font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.15s;
+  }
+  .nl-input::placeholder { color: rgba(255,255,255,0.3); }
+  .nl-input:focus { border-color: var(--g400); }
+  .nl-btn {
+    background: var(--g600); color: var(--g50); border: none;
+    border-radius: var(--radius-sm); padding: 9px 16px;
+    font-size: 0.82rem; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+  }
+  .nl-btn:hover { background: var(--g800); }
+  .nl-msg { font-size: 0.75rem; margin-top: 8px; min-height: 16px; }
+  .nl-msg.ok { color: var(--g200); }
+  .nl-msg.err { color: #f09595; }
+  /* Footer bottom */
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+  .footer-badges { display: flex; gap: 8px; }
+  .fbadge {
+    font-size: 0.7rem; background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.4); padding: 4px 10px; border-radius: 20px;
+  }
+  .footer-links { display: flex; gap: 18px; }
+  .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.3); transition: color 0.15s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.65); }
+
+  /* ── SEO TEXT ── */
+  .seo-text {
+    font-size: 0.75rem; color: rgba(255,255,255,0.18);
+    line-height: 1.7; border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 18px; margin-top: 18px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * { animation: fadeUp 0.6s ease both; }
+  .hero-badge    { animation-delay: 0.05s; }
+  .hero h1       { animation-delay: 0.15s; }
+  .hero-sub      { animation-delay: 0.25s; }
+  .hero-actions  { animation-delay: 0.35s; }
+  .hero-stats    { animation-delay: 0.45s; }
+  .hero-visual   { animation: fadeUp 0.7s 0.3s ease both; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 1024px) {
+    .svc-grid { grid-template-columns: repeat(2,1fr); }
+    .why-grid { grid-template-columns: repeat(2,1fr); }
+    .areas-grid { grid-template-columns: repeat(3,1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-phone { display: none; }
+    .hero .container { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { display: none; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .step:last-child { border-bottom: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .rating-summary { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .areas-grid { grid-template-columns: repeat(2,1fr); }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    section { padding: 60px 0; }
+    .container { padding: 0 20px; }
+    .trust-bar .container { gap: 20px; }
+  }
+</style>
 </head>
-<body class="industrial-mesh">
+<body>
 
-    <!-- NAVIGATION -->
-    <nav class="fixed w-full top-0 z-[100] px-4 md:px-6 py-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center bg-black/80 backdrop-blur-xl border border-white/10 rounded-full px-4 md:px-8 py-3">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-safety-yellow rounded-sm rotate-45 flex items-center justify-center">
-                    <i class="fas fa-bolt text-black -rotate-45 text-xs"></i>
-                </div>
-                <span class="heading-font font-black text-lg md:text-xl tracking-tighter">ENVIROWORX</span>
-            </div>
-            
-            <!-- Desktop Links -->
-            <div class="hidden lg:flex gap-8 font-bold text-sm tracking-widest uppercase">
-                <a href="#services" class="hover:text-safety-yellow transition">Services</a>
-                <a href="#why" class="hover:text-safety-yellow transition">Why Us</a>
-                <a href="#coverage" class="hover:text-safety-yellow transition">Coverage</a>
-                <a href="#faq" class="hover:text-safety-yellow transition">FAQ</a>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <a href="tel:01314401777" class="accent-text text-sm md:text-base font-black whitespace-nowrap">0131 440 1777</a>
-                <!-- Hamburger -->
-                <button id="menu-toggle" class="lg:hidden text-white text-xl p-1">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        </div>
+<!-- ════ NAV ════ -->
+<nav class="nav">
+  <div class="container">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logomark">
+        <svg viewBox="0 0 16 16"><path d="M8 1L14 5V11L8 15L2 11V5Z"/></svg>
+      </div>
+      GreenHaul Skips
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#areas">Areas</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About</a>
     </nav>
+    <div class="nav-right">
+      <span class="nav-phone">0161 234 5678</span>
+      <a href="#quote" class="nav-cta">Get a free quote</a>
+    </div>
+  </div>
+</nav>
 
-    <!-- MOBILE MENU OVERLAY -->
-    <div id="mobile-menu" class="fixed inset-0 bg-black z-[110] flex flex-col p-8 lg:hidden">
-        <div class="flex justify-between items-center mb-12">
-            <span class="heading-font font-black text-xl tracking-tighter">ENVIROWORX</span>
-            <button id="menu-close" class="text-white text-3xl">&times;</button>
+<!-- ════ HERO ════ -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge badge-green">
+          <span class="badge-dot"></span>
+          Manchester's most trusted skip hire
+        </span>
+      </div>
+      <h1>Skip hire &amp; waste<br>management<br><em>Manchester.</em></h1>
+      <p class="hero-sub">
+        Same-day delivery across Greater Manchester.
+        <strong>92% of waste recycled.</strong>
+        No hidden fees — ever. Trusted by homeowners, builders &amp; businesses since 2011.
+      </p>
+      <div class="hero-actions">
+        <a href="#quote" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L14 5V11L8 15L2 11V5Z" opacity=".4"/><path d="M5 8h6M9 6l2 2-2 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+          Book a skip now
+        </a>
+        <a href="tel:01612345678" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3a1 1 0 011-1h2l1 3-1.5 1.5A11 11 0 009.5 11.5L11 10l3 1v2a1 1 0 01-1 1A13 13 0 013 4z"/></svg>
+          0161 234 5678
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hstat-num">3,100+</span>
+          <span class="hstat-lbl">Skips delivered</span>
         </div>
-        <div class="flex flex-col gap-8 text-2xl font-black uppercase tracking-tighter">
-            <a href="#services" class="mobile-link">Services</a>
-            <a href="#why" class="mobile-link">Why Us</a>
-            <a href="#coverage" class="mobile-link">Coverage</a>
-            <a href="#faq" class="mobile-link">FAQ</a>
+        <div>
+          <span class="hstat-num">92%</span>
+          <span class="hstat-lbl">Recycling rate</span>
         </div>
-        <div class="mt-auto pt-12 border-t border-white/10">
-            <p class="text-gray-500 uppercase text-xs font-black tracking-widest mb-4">Emergency Support</p>
-            <a href="tel:01314401777" class="text-3xl font-black text-safety-yellow">0131 440 1777</a>
+        <div>
+          <span class="hstat-num">4.9 ★</span>
+          <span class="hstat-lbl">Google rating</span>
         </div>
+      </div>
     </div>
 
-    <!-- HERO SECTION -->
-    <section class="relative pt-32 md:pt-40 pb-16 md:pb-20 px-4 md:px-6 overflow-hidden">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7 z-10 text-center lg:text-left">
-                <div class="inline-block py-1 px-4 mb-6 bg-white/5 border border-white/20 rounded-full">
-                    <span class="accent-text text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.3em]">Precision Waste Logistics</span>
-                </div>
-                <h1 class="heading-font text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black leading-[1] md:leading-[0.9] mb-6 md:mb-8">
-                    FAST, <span class="text-transparent hero-title" style="-webkit-text-stroke: 1.5px white;">AFFORDABLE</span> SKIP HIRE.
-                </h1>
-                <p class="text-lg md:text-xl lg:text-2xl text-gray-300 font-medium max-w-2xl mx-auto lg:mx-0 mb-8 md:mb-10 leading-relaxed">
-                    Edinburgh's trusted, <span class="text-white">eco-friendly</span> skip hire company — serving homes, businesses and construction sites since 2020.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-6 mb-12">
-                    <button class="btn-racing px-8 md:px-10 py-4 md:py-5 text-base md:text-lg rounded-sm w-full sm:w-auto">GET A FREE QUOTE →</button>
-                    <div class="flex flex-col justify-center text-center sm:text-left">
-                        <span class="text-[10px] uppercase font-black text-gray-400 tracking-widest mb-1">Expert Support</span>
-                        <a href="tel:01314401777" class="text-xl md:text-2xl font-black hover:text-safety-yellow transition">0131 440 1777</a>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 opacity-70 text-[10px] font-black uppercase tracking-[0.2em]">
-                    <div class="flex items-center justify-center lg:justify-start gap-2"><i class="fas fa-truck text-safety-yellow"></i> Same-day Delivery</div>
-                    <div class="flex items-center justify-center lg:justify-start gap-2"><i class="fas fa-shield-alt text-safety-yellow"></i> Licensed Carrier</div>
-                    <div class="flex items-center justify-center lg:justify-start gap-2"><i class="fas fa-leaf text-safety-yellow"></i> Eco-Sorting</div>
-                </div>
-            </div>
-            
-            <div class="lg:col-span-5 relative mt-8 lg:mt-0">
-                <div class="absolute -top-10 -right-10 md:-top-20 md:-right-20 w-60 h-60 md:w-80 md:h-80 bg-green-500/10 blur-[100px] md:blur-[120px] rounded-full"></div>
-                <div class="relative bg-white text-black p-6 md:p-8 rounded-2xl rotate-0 md:rotate-2 shadow-2xl border-b-4 md:border-b-8 border-r-4 md:border-r-8 border-safety-yellow mx-auto max-w-md lg:max-w-none">
-                    <h3 class="heading-font text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Book in 2 Mins</h3>
-                    <p class="text-xs md:text-sm font-bold text-gray-500 mb-6">Waste removal should be fast, fair and better for the planet.</p>
-                    <div class="space-y-4">
-                        <input type="text" placeholder="POSTCODE" class="w-full bg-gray-100 p-3 md:p-4 font-black rounded-lg border-2 border-transparent focus:border-black outline-none transition text-sm md:text-base">
-                        <div class="relative">
-                            <select class="w-full bg-gray-100 p-3 md:p-4 font-black rounded-lg border-2 border-transparent focus:border-black outline-none appearance-none cursor-pointer text-sm md:text-base">
-                                <option>MINI SKIP (2-4 YARDS)</option>
-                                <option>MIDI SKIP (6-8 YARDS)</option>
-                                <option>BUILDERS SKIP (10+ YARDS)</option>
-                            </select>
-                            <i class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
-                        </div>
-                        <button class="w-full bg-black text-white p-4 md:p-5 font-black uppercase tracking-widest rounded-lg hover:bg-gray-800 transition text-sm md:text-base">Get Price Now</button>
-                    </div>
-                </div>
-            </div>
+    <div class="hero-visual" style="position:relative">
+      <div class="hero-float fl-2">
+        <span class="fl-num">3,100+</span>
+        <span class="fl-lbl">Skips delivered</span>
+      </div>
+      <div class="skip-card">
+        <div class="skip-card-label">Choose your skip size</div>
+        <div class="skip-grid">
+          <div class="skip-opt active" onclick="pickSkip(this,'£89','2 yard — mini skip')">
+            <div class="sz">2 yard</div>
+            <div class="use">Garden clearance</div>
+          </div>
+          <div class="skip-opt" onclick="pickSkip(this,'£119','4 yard — midi skip')">
+            <div class="sz">4 yard</div>
+            <div class="use">Bathroom refit</div>
+          </div>
+          <div class="skip-opt" onclick="pickSkip(this,'£149','6 yard — builder\'s skip')">
+            <div class="sz">6 yard</div>
+            <div class="use">Kitchen rip-out</div>
+          </div>
+          <div class="skip-opt" onclick="pickSkip(this,'£219','12 yard — maxi skip')">
+            <div class="sz">12 yard</div>
+            <div class="use">Full clearance</div>
+          </div>
         </div>
-    </section>
+        <div class="price-display">
+          <div>
+            <div class="price-label" id="size-label">2 yard — mini skip</div>
+            <div style="font-size:0.72rem;color:var(--neutral-400)">inc. VAT, delivery &amp; collection</div>
+          </div>
+          <div class="price-amount" id="hero-price">£89</div>
+        </div>
+      </div>
+      <div class="hero-float fl-1">
+        <span class="fl-num">4.9 ★</span>
+        <span class="fl-lbl">420+ Google reviews</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- TICKER -->
-    <div class="marquee border-y-2 md:border-y-4 border-black relative z-20">
-        <div class="marquee-content">
-            SAME-DAY DELIVERY AVAILABLE • SEPA LICENSED WASTE CARRIER • NO HIDDEN FEES • 57+ POSTCODES COVERED • ECO-FRIENDLY SORTING • FAMILY RUN BUSINESS • SAME-DAY DELIVERY AVAILABLE • SEPA LICENSED WASTE CARRIER • NO HIDDEN FEES • 57+ POSTCODES COVERED • ECO-FRIENDLY SORTING • FAMILY RUN BUSINESS •
+<!-- ════ TRUST BAR ════ -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 16 16"><path d="M8 1l1.8 5.4H16l-5 3.6 1.9 5.8L8 12.3l-4.9 3.5L5 9.9 0 6.4h6.2z"/></svg></div>
+      4.9 ★ Google rating
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 16 16"><path d="M8 1L14 5V11L8 15L2 11V5Z"/></svg></div>
+      EA Licensed carrier
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M5 8l2 2 4-4" fill="none" stroke="#d4f7b0" stroke-width="1.5"/></svg></div>
+      92% recycling rate
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M5 3V2M11 3V2M2 7h12"/></svg></div>
+      Same-day delivery
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg viewBox="0 0 16 16"><path d="M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 1l1.5 4.5H14l-4 3 1.5 4.5L8 11l-3.5 2.5L6 9 2 6h4.5z"/></svg></div>
+      No hidden fees
+    </div>
+  </div>
+</div>
+
+<!-- ════ SERVICES ════ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Our services</div>
+      <h2>Everything handled.<br>One trusted team.</h2>
+      <p>From a small domestic skip to full-scale site clearance across Greater Manchester.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4e9a10" stroke-width="1.5"><rect x="3" y="9" width="14" height="9" rx="1"/><path d="M7 9V7a3 3 0 016 0v2"/></svg>
         </div>
+        <h3>Domestic skip hire</h3>
+        <p>Mini to large skips for home renovations, garden clearances, and loft cleanouts. Driveway or road delivery across Manchester.</p>
+        <a href="#quote" class="svc-link">Get a quote →</a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4e9a10" stroke-width="1.5"><rect x="1" y="5" width="18" height="11" rx="1"/><path d="M6 5V4a1 1 0 011-1h6a1 1 0 011 1v1"/></svg>
+        </div>
+        <h3>Commercial skip hire</h3>
+        <p>Flexible, scheduled waste collections for offices, retail sites, and ongoing commercial projects. Fully EA compliant.</p>
+        <a href="#quote" class="svc-link">Get a quote →</a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4e9a10" stroke-width="1.5"><path d="M2 14L6 5h8l4 9H2z"/><path d="M1 14h18"/><circle cx="5.5" cy="17" r="1.5"/><circle cx="14.5" cy="17" r="1.5"/></svg>
+        </div>
+        <h3>Roll-on roll-off</h3>
+        <p>High-capacity RORO containers for large demolition, construction, and high-volume commercial waste projects.</p>
+        <a href="#quote" class="svc-link">Get a quote →</a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4e9a10" stroke-width="1.5"><rect x="1" y="3" width="18" height="14" rx="1"/><path d="M6 17V10M10 17V7M14 17V12"/></svg>
+        </div>
+        <h3>Site clearance</h3>
+        <p>End-to-end clearance for development sites and commercial properties. Stripped, sorted, and recycled responsibly.</p>
+        <a href="#quote" class="svc-link">Get a quote →</a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4e9a10" stroke-width="1.5"><rect x="2" y="6" width="16" height="10" rx="1"/><path d="M6 6V5a4 4 0 018 0v1"/><path d="M8 12h4"/></svg>
+        </div>
+        <h3>Man with a van</h3>
+        <p>No permit? No problem. On-demand waste collection — ideal for smaller loads, tight access, and last-minute jobs.</p>
+        <a href="#quote" class="svc-link">Get a quote →</a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4e9a10" stroke-width="1.5"><path d="M10 2C5.6 2 2 5.6 2 10s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8"/><path d="M7 10l2 2 4-4"/></svg>
+        </div>
+        <h3>Recycling services</h3>
+        <p>92% of what we collect is sorted, recycled, or recovered at our Manchester facility. Full duty of care documentation.</p>
+        <a href="#quote" class="svc-link">Get a quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ HOW IT WORKS ════ -->
+<section class="how">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">How it works</div>
+      <h2>Booked, delivered, gone<br>in 3 easy steps.</h2>
+      <p>Skip hire doesn't need to be complicated.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Choose your skip</h3>
+        <p>Pick the right size online or call us — we'll guide you in minutes. Same-day slots available across Manchester.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We deliver it</h3>
+        <p>Same-day or next-day delivery anywhere in Greater Manchester. We handle all council permit paperwork for road placements.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>We collect &amp; recycle</h3>
+        <p>Call when you're done — we collect promptly and divert 92% of your waste from landfill at our sorting facility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PRICING ════ -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Pricing</div>
+      <h2>Clear pricing. No surprises.</h2>
+      <p>All prices include VAT, delivery, and collection within Greater Manchester. 14-day hire period included as standard.</p>
+    </div>
+    <div class="ptable-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Skip size</th>
+            <th>Best for</th>
+            <th>Hire period</th>
+            <th>Price (inc. VAT)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2 yard — mini skip</td>
+            <td>Garden clearance, small bathroom</td>
+            <td>14 days</td>
+            <td>£89</td>
+          </tr>
+          <tr>
+            <td>4 yard — midi skip</td>
+            <td>Bathroom refit, small kitchen</td>
+            <td>14 days</td>
+            <td>£119</td>
+          </tr>
+          <tr>
+            <td>6 yard — builder's skip <span class="pop-tag">Popular</span></td>
+            <td>Full kitchen, loft conversion</td>
+            <td>14 days</td>
+            <td>£149</td>
+          </tr>
+          <tr>
+            <td>8 yard — large skip</td>
+            <td>House clearance, large renovation</td>
+            <td>14 days</td>
+            <td>£179</td>
+          </tr>
+          <tr>
+            <td>12 yard — maxi skip</td>
+            <td>Full property clear, commercial</td>
+            <td>14 days</td>
+            <td>£219</td>
+          </tr>
+          <tr>
+            <td>20 yard — RORO container</td>
+            <td>Construction sites, demolition</td>
+            <td>14 days</td>
+            <td>From £349</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ptable-note">Road placement permits arranged by us — additional council fees may apply. Extended hire available on request. Call for trade &amp; contract pricing.</p>
+  </div>
+</section>
+
+<!-- ════ WHY US ════ -->
+<section class="why" id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Why GreenHaul</div>
+      <h2>The difference<br>you'll actually notice.</h2>
+      <p>Built on reliability and honesty — not just promises.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-num">01</div>
+        <h3>Same-day delivery</h3>
+        <p>Order before noon, on your drive today. Manchester-wide coverage, seven days a week.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">02</div>
+        <h3>Price match guarantee</h3>
+        <p>Find cheaper skip hire in Manchester — we'll match it. Transparent quotes, zero hidden charges.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">03</div>
+        <h3>92% recycling rate</h3>
+        <p>Our on-site sorting facility keeps your waste out of landfill. Full duty of care documentation provided.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">04</div>
+        <h3>Flexible hire periods</h3>
+        <p>A day or a month — your timeline, not ours. Extend online or by phone at any time with no penalty.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">05</div>
+        <h3>Fully EA licensed</h3>
+        <p>Environment Agency registered waste carrier. Fully insured and compliant with all UK waste regulations.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">06</div>
+        <h3>Local Manchester team</h3>
+        <p>We know every postcode, permit zone, and access road. Local expertise, local prices — since 2011.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TESTIMONIALS ════ -->
+<section class="testi" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Customer reviews</div>
+      <h2>What Manchester<br>customers say.</h2>
+    </div>
+    <div class="rating-summary reveal">
+      <div>
+        <div class="big-score">4.9</div>
+        <div class="stars-display">★★★★★</div>
+        <div class="score-lbl">420+ verified Google reviews</div>
+      </div>
+      <div class="bar-rows">
+        <div class="bar-row">
+          <span class="bar-lbl">5 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+          <span class="bar-count">370</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">4 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:8%"></div></div>
+          <span class="bar-count">33</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">3 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:2%"></div></div>
+          <span class="bar-count">9</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">2 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+          <span class="bar-count">5</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">1 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+          <span class="bar-count">3</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="tcard reveal">
+        <div class="tcard-stars">★★★★★</div>
+        <blockquote>"Booked at 8am, skip was on the drive by noon. Driver was friendly and positioned it exactly where I needed. Will 100% use GreenHaul again."</blockquote>
+        <div class="t-author">
+          <div class="t-av">SW</div>
+          <div>
+            <div class="t-name">Sarah W.</div>
+            <div class="t-loc">Didsbury, Manchester</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tcard-stars">★★★★★</div>
+        <blockquote>"Used GreenHaul for a full site clearance in Salford. Reliable, professional — price matched the quote exactly. No nasty surprises whatsoever."</blockquote>
+        <div class="t-author">
+          <div class="t-av">MH</div>
+          <div>
+            <div class="t-name">Mark H.</div>
+            <div class="t-loc">Contractor, Salford</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tcard-stars">★★★★★</div>
+        <blockquote>"They handled the council permit for us — one less thing to stress about. Collected same day we called. Couldn't have been easier or more professional."</blockquote>
+        <div class="t-author">
+          <div class="t-av">JP</div>
+          <div>
+            <div class="t-name">James P.</div>
+            <div class="t-loc">Chorlton, Manchester</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tcard-stars">★★★★★</div>
+        <blockquote>"First time hiring a skip and the team made it completely stress-free. Brilliant communication and the 6-yard skip was perfect for our kitchen refit."</blockquote>
+        <div class="t-author">
+          <div class="t-av">LT</div>
+          <div>
+            <div class="t-name">Linda T.</div>
+            <div class="t-loc">Stretford</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tcard-stars">★★★★★</div>
+        <blockquote>"We use GreenHaul weekly for commercial waste. Consistent, punctual, and the drivers respect the site. This is exactly how a local business should operate."</blockquote>
+        <div class="t-author">
+          <div class="t-av">RT</div>
+          <div>
+            <div class="t-name">Rob T.</div>
+            <div class="t-loc">Facilities Manager, Manchester</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tcard-stars">★★★★★</div>
+        <blockquote>"Most affordable skip hire I found in Manchester — but the service didn't feel cheap at all. Easy online booking, on-time delivery. Highly recommended."</blockquote>
+        <div class="t-author">
+          <div class="t-av">DK</div>
+          <div>
+            <div class="t-name">Diane K.</div>
+            <div class="t-loc">Wythenshawe</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SERVICE AREAS ════ -->
+<section class="areas" id="areas">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Service areas</div>
+      <h2>Skip hire across<br>Greater Manchester.</h2>
+      <p>Same-day and next-day delivery to all Manchester postcodes and surrounding towns.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-chip">Manchester City Centre</div>
+      <div class="area-chip">Salford</div>
+      <div class="area-chip">Stockport</div>
+      <div class="area-chip">Oldham</div>
+      <div class="area-chip">Trafford</div>
+      <div class="area-chip">Didsbury</div>
+      <div class="area-chip">Chorlton</div>
+      <div class="area-chip">Stretford</div>
+      <div class="area-chip">Wythenshawe</div>
+      <div class="area-chip">Fallowfield</div>
+      <div class="area-chip">Eccles</div>
+      <div class="area-chip">Bury</div>
+      <div class="area-chip">Bolton</div>
+      <div class="area-chip">Rochdale</div>
+      <div class="area-chip">Ashton-under-Lyne</div>
+      <div class="area-chip">+ Surrounding areas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CTA BANNER ════ -->
+<section class="cta-banner" id="quote">
+  <div class="container">
+    <h2>Ready to clear the clutter?<br>Get your free quote today.</h2>
+    <p>No obligation. Fast, fair price for skip hire and waste removal across Manchester.</p>
+    <div class="cta-actions">
+      <a href="tel:01612345678" class="btn btn-white">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3a1 1 0 011-1h2l1 3-1.5 1.5A11 11 0 009.5 11.5L11 10l3 1v2a1 1 0 01-1 1A13 13 0 013 4z"/></svg>
+        Call 0161 234 5678
+      </a>
+      <a href="mailto:hello@greenhaulskips.co.uk" class="btn btn-outline-white">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M2 5l6 5 6-5"/></svg>
+        Email a quote request
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="color:white">
+          <div class="nav-logomark">
+            <svg viewBox="0 0 16 16"><path d="M8 1L14 5V11L8 15L2 11V5Z"/></svg>
+          </div>
+          GreenHaul Skips
+        </div>
+        <p>Trusted skip hire and waste management across Greater Manchester. Fast, fair, and genuinely eco-friendly — since 2011.</p>
+        <div class="footer-contact">
+          <span><strong>0161 234 5678</strong></span>
+          <span>hello@greenhaulskips.co.uk</span>
+          <span>14 Ringway Industrial Est., Manchester, M22 5PR</span>
+          <span>Mon–Fri: 7am–6pm &nbsp;|&nbsp; Sat: 8am–4pm</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Domestic skip hire</a></li>
+          <li><a href="#services">Commercial skip hire</a></li>
+          <li><a href="#services">Roll-on roll-off</a></li>
+          <li><a href="#services">Site clearance</a></li>
+          <li><a href="#services">Man with a van</a></li>
+          <li><a href="#services">Recycling services</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#areas">Service areas</a></li>
+          <li><a href="#pricing">Skip size guide</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#reviews">Customer reviews</a></li>
+          <li><a href="#">Environmental policy</a></li>
+          <li><a href="#">Permits &amp; regulations</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Stay in the loop</h4>
+        <div class="newsletter">
+          <p>Get seasonal offers, skip size tips, and recycling news — no spam, unsubscribe anytime.</p>
+          <div class="nl-row">
+            <input class="nl-input" type="email" id="nl-email" placeholder="your@email.com">
+            <button class="nl-btn" onclick="nlSignup()">Subscribe</button>
+          </div>
+          <div class="nl-msg" id="nl-msg"></div>
+        </div>
+      </div>
     </div>
 
-    <!-- SECTION 2: EEAT PROOF -->
-    <section class="py-20 md:py-32 px-4 md:px-6 bg-white text-black slant-bg relative -mt-4">
-        <div class="max-w-7xl mx-auto pt-10">
-            <div class="flex flex-col lg:flex-row gap-12 md:gap-16">
-                <div class="lg:w-1/3 text-center lg:text-left">
-                    <h2 class="heading-font text-3xl md:text-4xl font-black mb-6 uppercase leading-tight">The Enviroworx<br>Standard.</h2>
-                    <p class="font-bold text-gray-600 mb-8 max-w-sm mx-auto lg:mx-0">Building trust across Edinburgh through precision logistics and total transparency.</p>
-                    <div class="stat-circle mx-auto lg:mx-0 border-black/20">
-                        <span class="block text-3xl md:text-4xl font-black">2020</span>
-                        <span class="text-[10px] font-black tracking-widest uppercase">Est. Midlothian</span>
-                    </div>
-                </div>
-                <div class="lg:w-2/3 grid sm:grid-cols-2 gap-8 md:gap-12">
-                    <div class="text-center sm:text-left">
-                        <span class="bg-black text-safety-yellow px-2 py-1 text-[10px] mb-4 inline-block uppercase font-black">Licensed</span>
-                        <h4 class="text-lg md:text-xl font-black mb-2 uppercase">SEPA Registered</h4>
-                        <p class="text-gray-500 font-medium text-sm md:text-base">Fully registered with SEPA. We handle, sort and recycle waste responsibly — by law and by choice.</p>
-                    </div>
-                    <div class="text-center sm:text-left">
-                        <span class="bg-black text-safety-yellow px-2 py-1 text-[10px] mb-4 inline-block uppercase font-black">Precision</span>
-                        <h4 class="text-lg md:text-xl font-black mb-2 uppercase">BTCC Pedigree</h4>
-                        <p class="text-gray-500 font-medium text-sm md:text-base">Our director Aiden Moffat races in the BTCC. The same precision he applies on track drives our operations.</p>
-                    </div>
-                    <div class="text-center sm:text-left">
-                        <span class="bg-black text-safety-yellow px-2 py-1 text-[10px] mb-4 inline-block uppercase font-black">Local</span>
-                        <h4 class="text-lg md:text-xl font-black mb-2 uppercase">Edinburgh Experts</h4>
-                        <p class="text-gray-500 font-medium text-sm md:text-base">From Leith to Liberton — we know Edinburgh's streets and permit requirements inside out.</p>
-                    </div>
-                    <div class="text-center sm:text-left">
-                        <span class="bg-black text-safety-yellow px-2 py-1 text-[10px] mb-4 inline-block uppercase font-black">Values</span>
-                        <h4 class="text-lg md:text-xl font-black mb-2 uppercase">A1 Automotive Ltd</h4>
-                        <p class="text-gray-500 font-medium text-sm md:text-base">Part of a Midlothian business with decades of experience. No hidden fees. Transparent quoting.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="seo-text">
+      GreenHaul Skips provides cheap skip hire in Manchester, covering domestic and commercial waste removal, site clearance, recycling services, and roll-on roll-off containers across Salford, Stockport, Didsbury, Chorlton, Trafford, Stretford, Wythenshawe, Bury, Bolton, Oldham, Rochdale, Ashton-under-Lyne, and all surrounding Greater Manchester postcodes. Fully licensed waste carrier. Environment Agency registered. Same-day skip hire Manchester.
+    </div>
 
-    <!-- SECTION 3: WHY CHOOSE -->
-    <section id="why" class="py-16 md:py-24 px-4 md:px-6 bg-[#0d1b15]">
-        <div class="max-w-7xl mx-auto">
-            <div class="mb-12 md:mb-20 text-center md:text-left">
-                <h2 class="heading-font text-3xl md:text-6xl font-black mb-6 md:mb-8 leading-tight">WHY EDINBURGH<br class="hidden md:block">CHOOSES US.</h2>
-                <p class="text-gray-400 text-lg md:text-xl max-w-3xl font-medium">Speed and reliability of a large operator with the personal service of a family business.</p>
-            </div>
+    <div class="footer-bottom">
+      <p>© 2025 GreenHaul Skips Ltd. Waste Carrier Licence No. CBDU123456. All rights reserved.</p>
+      <div class="footer-badges">
+        <span class="fbadge">EA Licensed</span>
+        <span class="fbadge">92% Recycled</span>
+        <span class="fbadge">4.9 ★ Google</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms &amp; conditions</a>
+        <a href="#">Cookie policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
-                <!-- Card 1 -->
-                <div class="service-card p-6 md:p-10 rounded-2xl">
-                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-arrows-alt text-black"></i></div>
-                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Right Skip Size</h4>
-                    <p class="text-gray-300 text-sm md:text-base">From mini skips to industrial RORO containers. We'll always be honest if a smaller skip will do the job.</p>
-                </div>
-                <!-- Card 2 -->
-                <div class="service-card p-6 md:p-10 rounded-2xl">
-                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-clock text-black"></i></div>
-                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Rapid Delivery</h4>
-                    <p class="text-gray-300 text-sm md:text-base">Book before midday and we'll do everything we can to get your skip on-site the same afternoon.</p>
-                </div>
-                <!-- Card 3 -->
-                <div class="service-card p-6 md:p-10 rounded-2xl">
-                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-recycle text-black"></i></div>
-                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Recycling-First</h4>
-                    <p class="text-gray-300 text-sm md:text-base">Every load is sorted at our Loanhead yard for maximum recovery of timber, metal and concrete.</p>
-                </div>
-                <!-- Card 4 -->
-                <div class="service-card p-6 md:p-10 rounded-2xl">
-                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-file-signature text-black"></i></div>
-                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Permit Support</h4>
-                    <p class="text-gray-300 text-sm md:text-base">Placing a skip on a public road? We handle the council permit paperwork and process for you.</p>
-                </div>
-                <!-- Card 5 -->
-                <div class="service-card p-6 md:p-10 rounded-2xl">
-                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-tag text-black"></i></div>
-                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">No Hidden Costs</h4>
-                    <p class="text-gray-300 text-sm md:text-base">No vague estimates or unexpected add-ons. Price includes VAT, delivery, and professional collection.</p>
-                </div>
-                <!-- Card 6 -->
-                <div class="service-card p-6 md:p-10 rounded-2xl">
-                    <div class="w-10 h-10 md:w-12 md:h-12 bg-safety-yellow flex items-center justify-center rounded-lg mb-6"><i class="fas fa-users text-black"></i></div>
-                    <h4 class="text-xl md:text-2xl font-black mb-3 md:mb-4 uppercase">Family Owned</h4>
-                    <p class="text-gray-300 text-sm md:text-base">Built on family pride. We answer the phone, turn up on time, and take personal responsibility.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ════ JS ════ -->
+<script>
+  function pickSkip(el, price, label) {
+    document.querySelectorAll('.skip-opt').forEach(e => e.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('hero-price').textContent = price;
+    document.getElementById('size-label').textContent = label;
+  }
 
-    <!-- SECTION 4: SERVICES -->
-    <section id="services" class="py-16 md:py-24 px-4 md:px-6 bg-white text-black">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="heading-font text-3xl md:text-4xl font-black mb-12 md:mb-16 text-center uppercase">Waste Solutions</h2>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200 border border-gray-200">
-                <div class="bg-white p-8 md:p-12 hover:bg-gray-50 transition">
-                    <h3 class="text-xl md:text-2xl font-black mb-4 uppercase">Domestic Hire</h3>
-                    <p class="text-gray-500 mb-6 text-sm md:text-base">Planning a renovation or garden clear-out? Skip hire made effortless across Edinburgh.</p>
-                    <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Best For:</span>
-                    <p class="text-sm font-bold">Home renovations, garden waste, DIY.</p>
-                </div>
-                <div class="bg-white p-8 md:p-12 hover:bg-gray-50 transition">
-                    <h3 class="text-xl md:text-2xl font-black mb-4 uppercase">Commercial</h3>
-                    <p class="text-gray-500 mb-6 text-sm md:text-base">Regular and one-off removal for retail units, offices, and hospitality venues.</p>
-                    <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Best For:</span>
-                    <p class="text-sm font-bold">Office clearances, retail waste disposal.</p>
-                </div>
-                <div class="bg-white p-8 md:p-12 hover:bg-gray-50 transition">
-                    <h3 class="text-xl md:text-2xl font-black mb-4 uppercase">Site Clearance</h3>
-                    <p class="text-gray-500 mb-6 text-sm md:text-base">Demolition debris and excavation spoil management for active construction sites.</p>
-                    <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Best For:</span>
-                    <p class="text-sm font-bold">Construction sites, ground works.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  function nlSignup() {
+    var email = document.getElementById('nl-email').value.trim();
+    var msg = document.getElementById('nl-msg');
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.textContent = 'You\'re subscribed — welcome to GreenHaul!';
+      msg.className = 'nl-msg ok';
+      document.getElementById('nl-email').value = '';
+    } else {
+      msg.textContent = 'Please enter a valid email address.';
+      msg.className = 'nl-msg err';
+    }
+  }
 
-    <!-- POSTCODES COVERED -->
-    <section id="coverage" class="py-16 md:py-24 px-4 md:px-6 bg-[#1b4332] text-white border-y-4 md:border-y-8 border-black">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 md:gap-20">
-            <div>
-                <h2 class="heading-font text-4xl md:text-5xl font-black mb-8 uppercase leading-none text-safety-yellow text-center lg:text-left">Postcodes<br>Covered.</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 font-black uppercase text-sm md:text-base">
-                    <div class="border-b border-white/20 py-2 flex justify-between"><span>Abbeyhill</span> <span class="text-safety-yellow">EH7</span></div>
-                    <div class="border-b border-white/20 py-2 flex justify-between"><span>Balerno</span> <span class="text-safety-yellow">EH14</span></div>
-                    <div class="border-b border-white/20 py-2 flex justify-between"><span>Haymarket</span> <span class="text-safety-yellow">EH12</span></div>
-                    <div class="border-b border-white/20 py-2 flex justify-between"><span>Leith</span> <span class="text-safety-yellow">EH6</span></div>
-                    <div class="border-b border-white/20 py-2 flex justify-between"><span>Morningside</span> <span class="text-safety-yellow">EH10</span></div>
-                    <div class="border-b border-white/20 py-2 flex justify-between"><span>New Town</span> <span class="text-safety-yellow">EH1-3</span></div>
-                    <div class="border-b border-white/20 py-2 flex justify-between"><span>Stockbridge</span> <span class="text-safety-yellow">EH4</span></div>
-                    <div class="border-b border-white/20 py-2 flex justify-between"><span>Tollcross</span> <span class="text-safety-yellow">EH3</span></div>
-                </div>
-                <p class="mt-10 font-bold italic text-gray-300 text-sm md:text-base text-center lg:text-left">Not sure? Call us. If you're within 30 miles of Loanhead, we can likely help.</p>
-            </div>
-            <div class="bg-black text-white p-8 md:p-12 rounded-3xl border-2 border-safety-yellow/30 mx-auto max-w-lg w-full">
-                <h2 class="heading-font text-2xl md:text-3xl font-black mb-4 md:mb-6 uppercase text-center lg:text-left">Get A Quote.</h2>
-                <p class="text-gray-400 mb-8 font-bold text-sm md:text-base text-center lg:text-left">Ready to book? We'll provide a clear, honest price within minutes.</p>
-                <div class="space-y-6 text-center lg:text-left">
-                    <p class="text-3xl md:text-5xl font-black text-safety-yellow">0131 440 1777</p>
-                    <p class="text-[10px] md:text-xs font-black uppercase text-gray-500 tracking-widest">7:30am – 6:00pm Weekdays</p>
-                    <button class="w-full btn-racing p-4 md:p-6 rounded-lg text-black text-lg md:text-xl">BOOK ONLINE →</button>
-                </div>
-            </div>
-        </div>
-    </section>
+  document.getElementById('nl-email').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') nlSignup();
+  });
 
-    <!-- FAQ -->
-    <section id="faq" class="py-16 md:py-24 px-4 md:px-6 bg-white text-black">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="heading-font text-3xl md:text-4xl font-black mb-10 md:mb-16 text-center uppercase tracking-tighter">Common Questions</h2>
-            <div class="divide-y divide-black/10">
-                <div class="py-6 md:py-8 group">
-                    <h3 class="text-lg md:text-xl font-black mb-3 md:mb-4 uppercase group-hover:text-primary transition">How much does skip hire cost?</h3>
-                    <p class="text-gray-600 font-medium leading-relaxed text-sm md:text-base">Mini skips start from £X, midi from £X, and builders' skips from £X. Contact us for a precise quote including all fees.</p>
-                </div>
-                <div class="py-6 md:py-8 group">
-                    <h3 class="text-lg md:text-xl font-black mb-3 md:mb-4 uppercase group-hover:text-primary transition">Do I need a council permit?</h3>
-                    <p class="text-gray-600 font-medium leading-relaxed text-sm md:text-base">If on private land, no. If on a public road, yes. We handle the council permit applications for you to save you the stress.</p>
-                </div>
-                <div class="py-6 md:py-8 group">
-                    <h3 class="text-lg md:text-xl font-black mb-3 md:mb-4 uppercase group-hover:text-primary transition">What can I put in a skip?</h3>
-                    <p class="text-gray-600 font-medium leading-relaxed text-sm md:text-base">Most household and site waste. We cannot accept asbestos, tyres, or hazardous chemicals. Ask if you are unsure.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
 
-    <!-- TRADE -->
-    <section class="py-16 md:py-24 px-4 md:px-6 bg-[#0d1b15]">
-        <div class="max-w-7xl mx-auto bg-white/5 border border-white/20 p-8 md:p-12 rounded-[1.5rem] md:rounded-[2rem] relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-safety-yellow/5 blur-3xl rounded-full"></div>
-            <div class="relative z-10 grid lg:grid-cols-2 gap-12 md:gap-16">
-                <div class="text-center lg:text-left">
-                    <h2 class="heading-font text-3xl md:text-4xl font-black mb-6 md:mb-8 uppercase text-white">Trade Accounts.</h2>
-                    <ul class="space-y-4 font-bold text-gray-300 text-base md:text-lg inline-block text-left">
-                        <li class="flex gap-4 items-center"><i class="fas fa-check-circle text-safety-yellow"></i> Priority scheduling</li>
-                        <li class="flex gap-4 items-center"><i class="fas fa-check-circle text-safety-yellow"></i> 30-day invoicing</li>
-                        <li class="flex gap-4 items-center"><i class="fas fa-check-circle text-safety-yellow"></i> Volume discounts</li>
-                        <li class="flex gap-4 items-center"><i class="fas fa-check-circle text-safety-yellow"></i> Waste reporting</li>
-                    </ul>
-                </div>
-                <div class="flex flex-col justify-center text-center lg:text-left">
-                    <p class="text-lg md:text-xl font-black mb-4 text-white uppercase">Open an account today:</p>
-                    <p class="text-gray-400 mb-8 font-medium text-sm md:text-base">Contact our account managers for tailored commercial pricing.</p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="tel:01314401777" class="btn-racing px-8 py-4 rounded-lg text-center w-full">0131 440 1777</a>
-                        <a href="mailto:hello@enviroworx.co.uk" class="border border-white/30 px-8 py-4 rounded-lg font-black text-center hover:bg-white/10 transition text-white w-full">EMAIL US</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-black py-16 md:py-20 px-4 md:px-6 border-t-4 border-safety-yellow">
-        <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
-            <div class="sm:col-span-2 text-center sm:text-left">
-                <div class="flex items-center justify-center sm:justify-start gap-2 mb-8">
-                    <div class="w-8 h-8 bg-safety-yellow rounded-sm rotate-45 flex items-center justify-center">
-                        <i class="fas fa-bolt text-black -rotate-45 text-xs"></i>
-                    </div>
-                    <span class="heading-font font-black text-2xl tracking-tighter">ENVIROWORX</span>
-                </div>
-                <p class="text-gray-400 font-bold max-w-sm mb-8 mx-auto sm:mx-0 text-sm md:text-base">Part of A1 Automotive Ltd — professional logistics and waste management since 2020.</p>
-                <div class="flex justify-center sm:justify-start gap-6 text-2xl">
-                    <i class="fab fa-facebook-f hover:text-safety-yellow cursor-pointer transition"></i>
-                    <i class="fab fa-instagram hover:text-safety-yellow cursor-pointer transition"></i>
-                    <i class="fab fa-linkedin-in hover:text-safety-yellow cursor-pointer transition"></i>
-                </div>
-            </div>
-            <div class="text-center sm:text-left">
-                <h4 class="font-black text-xs uppercase tracking-widest text-gray-500 mb-6 md:mb-8">Location</h4>
-                <p class="font-bold text-sm text-gray-300 leading-loose">Yard 1, Ramsay Colliery,<br>Engine Road, Loanhead,<br>EH20 9RF</p>
-                <p class="mt-4 font-black text-safety-yellow text-lg">0131 440 1777</p>
-            </div>
-            <div class="text-center sm:text-left">
-                <h4 class="font-black text-xs uppercase tracking-widest text-gray-500 mb-6 md:mb-8">Links</h4>
-                <ul class="space-y-3 font-bold text-sm text-gray-400">
-                    <li><a href="#" class="hover:text-white transition">Home</a></li>
-                    <li><a href="#services" class="hover:text-white transition">Services</a></li>
-                    <li><a href="#coverage" class="hover:text-white transition">Coverage</a></li>
-                    <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 text-center">
-            <p class="text-[9px] md:text-[10px] font-black text-gray-600 uppercase tracking-widest leading-loose">© 2025 Enviroworx Ltd. | SEPA Licensed Waste Carrier | Privacy Policy</p>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile Menu Logic
-        const toggle = document.getElementById('menu-toggle');
-        const close = document.getElementById('menu-close');
-        const menu = document.getElementById('mobile-menu');
-        const links = document.querySelectorAll('.mobile-link');
-
-        const openMenu = () => {
-            menu.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        };
-
-        const closeMenu = () => {
-            menu.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        };
-
-        toggle.addEventListener('click', openMenu);
-        close.addEventListener('click', closeMenu);
-        links.forEach(link => link.addEventListener('click', closeMenu));
-    </script>
+  document.querySelectorAll('.reveal').forEach(function(el) {
+    observer.observe(el);
+  });
+</script>
 </body>
 </html>
